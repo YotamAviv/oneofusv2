@@ -10,10 +10,14 @@ import '../ui/app_typography.dart';
 class ShareService {
   static const String homeUrl = 'https://one-of-us.net';
 
-  static Future<void> shareIdentityPackage() async {
+  static Future<String> _base64Key() async {
     final Json pubKeyJson = (await Keys().getIdentityPublicKeyJson())!;
     final String minJson = jsonEncode(FedKey(pubKeyJson).toPayload());
-    final String base64Key = base64Url.encode(utf8.encode(minJson));
+    return base64Url.encode(utf8.encode(minJson));
+  }
+
+  static Future<void> shareIdentityPackage() async {
+    final String base64Key = await _base64Key();
 
     final String deepLink = "$homeUrl/vouch.html#$base64Key";
 
@@ -27,6 +31,11 @@ Vouch for me using this link: $deepLink
 ''';
 
     await SharePlus.instance.share(ShareParams(text: message, subject: 'Vouch for my identity'));
+  }
+
+  static Future<void> promoteIdentity() async {
+    final String link = "$homeUrl/key#${await _base64Key()}";
+    await SharePlus.instance.share(ShareParams(text: link, subject: 'My identity'));
   }
 
   static void showQrDialog(BuildContext context, String data, String title) {

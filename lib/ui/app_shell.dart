@@ -1482,16 +1482,25 @@ scan a service's sign-in parameters to identify yourself and sign in.'''
               ListTile(
                 leading: const Icon(Icons.share_rounded),
                 title: const Text('Share Invitation Link'),
-                subtitle: const Text('Includes App Link, key QR code and Text'),
+                subtitle: const Text('A message with a link to vouch for you'),
                 onTap: () {
                   Navigator.pop(context);
                   ShareService.shareIdentityPackage();
                 },
               ),
               ListTile(
+                leading: const Icon(Icons.campaign_rounded),
+                title: const Text('Promote your identity'),
+                subtitle: const Text('A link for your email signature, posts, ...'),
+                onTap: () {
+                  Navigator.pop(context);
+                  ShareService.promoteIdentity();
+                },
+              ),
+              ListTile(
                 leading: const Icon(Icons.qr_code_rounded),
                 title: const Text('Help someone get the app'),
-                subtitle: const Text('A QR their phone\'s camera can open, linking to ${ShareService.homeUrl}'),
+                subtitle: const Text('QR code for ${ShareService.homeUrl}'),
                 onTap: () {
                   Navigator.pop(context);
                   ShareService.showQrDialog(
@@ -1501,7 +1510,6 @@ scan a service's sign-in parameters to identify yourself and sign in.'''
               ListTile(
                 leading: const Icon(Icons.help_outline),
                 title: const Text('Why can\'t a camera scan my card?'),
-                subtitle: const Text('Your card is for identity apps'),
                 onTap: () {
                   Navigator.pop(context);
                   QrHelpButton.show(context,
