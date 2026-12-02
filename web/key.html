@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>An Identity Key</title>
+    <link rel="icon" href="img/oneofus_favicon.png" type="image/png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: #fbf5ee;
+        color: #3b2f2f;
+        margin: 0;
+        padding: 24px 16px 48px;
+        line-height: 1.55;
+      }
+
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: 26px;
+        margin: 8px 0 4px;
+      }
+
+      h2 {
+        font-size: 18px;
+        margin: 32px 0 8px;
+      }
+
+      p {
+        margin: 0 0 12px;
+      }
+
+      a {
+        color: #8a4b1f;
+      }
+
+      .lede {
+        color: #6b4f3b;
+        margin-bottom: 20px;
+      }
+
+      .app .warning {
+        background: #fff4e0;
+        border-left: 4px solid #d98a1c;
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin: 0;
+      }
+
+      .app {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        padding: 16px 18px;
+        margin: 12px 0;
+      }
+
+      .app h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+
+      .app p {
+        margin: 0 0 10px;
+        color: #555;
+        font-size: 15px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #3b2f2f;
+        color: #fbf5ee;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+      }
+
+      .app .verb .btn {
+        padding: 2px 12px;
+        margin-right: 6px;
+        min-width: 64px;
+        text-align: center;
+      }
+
+      .btn:hover {
+        background: #5a4646;
+      }
+
+      .note {
+        font-size: 14px;
+        color: #6b4f3b;
+      }
+
+      dl {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      dt {
+        font-weight: 600;
+        margin-top: 10px;
+      }
+
+      dd {
+        margin: 2px 0 0;
+        font-family: monospace;
+        word-break: break-all;
+      }
+
+      pre {
+        background: white;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 13px;
+        overflow-x: auto;
+      }
+
+      .error {
+        display: none;
+        color: #b3261e;
+        background: #fdecea;
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+
+      footer {
+        margin-top: 40px;
+        font-size: 13px;
+        color: #6b4f3b;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <div class="error" id="error">
+        This link doesn't contain a valid identity key. Ask whoever sent it to
+        you for a fresh copy.
+      </div>
+
+      <div id="content">
+        <h1>My Identity</h1>
+        <p class="lede">
+          Not an account at a service &mdash; a cryptographic key that I
+          possess.
+        </p>
+
+        <p>
+          People vouch for each other's keys to build Our Own Decentralized
+          Identity Network. The keys and the vouches together form a web of
+          trust that nobody owns: not a company, not a government, not the site
+          hosting this page. Anyone or any service can read the network, verify
+          it, and build on it. Read more at
+          <a href="https://one-of-us.net">ONE-OF-US.NET</a>.
+        </p>
+
+        <h2>Apps that leverage this paradigm</h2>
+
+        <div class="app">
+          <h3>ONE-OF-US.NET phone app</h3>
+          <p>
+            Hold and use your identity key to build and maintain our
+            decentralized identity network.
+          </p>
+          <p class="verb">
+            <a class="btn" id="vouch-link" href="#">Vouch for me</a> (Human, capable,
+            acting in good faith).
+          </p>
+          <p class="verb">
+            <a class="btn" id="block-link" href="#">Block me</a> (Bot, spammer,
+            bad actor, careless, confused...)
+          </p>
+          <p class="warning">
+            <strong>Before you vouch for me:</strong> if I'm not already in your
+            network, contact me first, ideally in person; otherwise, with
+            contact info you already have for me.
+          </p>
+        </div>
+
+        <div class="app">
+          <h3>nerdster.org</h3>
+          <p>Web content: like, comment, follow, ...</p>
+          <a
+            class="btn"
+            id="nerdster-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open Nerdster from my Point of View</a
+          >
+        </div>
+
+        <div class="app">
+          <h3>hablotengo.com</h3>
+          <p>
+            Contact info securely shared through the network. You'll see my
+            contact info only if you trust my key to represent a human and I
+            trust you enough to choose to share.
+          </p>
+          <a
+            class="btn"
+            id="hablo-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            >My contact info on HabloTengo</a
+          >
+        </div>
+
+        <h2>My Federated Public Key</h2>
+        <pre id="key-json"></pre>
+        <dl>
+          <dt>Token (fingerprint)</dt>
+          <dd id="token"></dd>
+          <dt>My published, signed identity statements</dt>
+          <dd>
+            <a
+              id="statements-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            ></a>
+          </dd>
+        </dl>
+      </div>
+    </main>
+
+    <script>
+      // Must match jsonish_util.js order()/getToken(): JWK fields aren't in key2order, so they
+      // sort alphabetically, and the token is SHA-1 of the 2-space-indented JSON.
+      function ordered(thing) {
+        if (thing === null || typeof thing !== "object") return thing;
+        if (Array.isArray(thing)) return thing.map(ordered);
+        const out = {};
+        for (const k of Object.keys(thing).sort()) out[k] = ordered(thing[k]);
+        return out;
+      }
+
+      async function sha1Hex(str) {
+        const digest = await crypto.subtle.digest(
+          "SHA-1",
+          new TextEncoder().encode(str),
+        );
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function decodePayload(hash) {
+        const base64 = hash.replace(/-/g, "+").replace(/_/g, "/");
+        const binary = atob(base64);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      async function init() {
+        const hash = location.hash.substring(1);
+        let payload;
+        try {
+          if (!hash) throw new Error("no fragment");
+          payload = decodePayload(hash);
+          if (!payload.key || !payload.url)
+            throw new Error("payload needs key and url");
+        } catch (e) {
+          console.error(e);
+          document.getElementById("content").style.display = "none";
+          document.getElementById("error").style.display = "block";
+          return;
+        }
+
+        const token = await sha1Hex(
+          JSON.stringify(ordered(payload.key), null, 2),
+        );
+        const statements = new URL(payload.url);
+        statements.searchParams.set("spec", token);
+        const statementsLink = document.getElementById("statements-link");
+        statementsLink.href = statements.toString();
+        statementsLink.textContent = statements.toString();
+
+        document.getElementById("token").textContent = token;
+        document.getElementById("key-json").textContent = JSON.stringify(
+          payload,
+          null,
+          2,
+        );
+
+        document.getElementById("vouch-link").href = "/vouch#" + hash;
+        document.getElementById("block-link").href = "/block#" + hash;
+
+        // Nerdster needs {key, url} for a PoV: it must fetch and verify from that root.
+        const nerdster = new URL("https://nerdster.org/app");
+        nerdster.searchParams.set("pov", JSON.stringify(payload));
+        document.getElementById("nerdster-link").href = nerdster.toString();
+
+        // HabloTengo only needs the token: it selects a contact from the signed-in viewer's graph.
+        const hablo = new URL("https://hablotengo.com/app");
+        hablo.searchParams.set("target", token);
+        document.getElementById("hablo-link").href = hablo.toString();
+      }
+
+      // Editing only the #fragment doesn't reload the page.
+      window.addEventListener("hashchange", () => location.reload());
+      init();
+    </script>
+  </body>
+</html>
