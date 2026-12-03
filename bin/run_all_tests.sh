@@ -4,12 +4,17 @@ cd "$(dirname "$0")/.."
 FAILED_TESTS=()
 PASSED_TESTS=()
 
-# Prerequisites: oneofus emulator on 8081/5002
+# Prerequisites: oneofus emulator on 8081/5002, karennet emulator on 8083/5004
+# (people_screen_test needs Marge's vouch for Lisa, which lives on karennet)
 echo "Checking prerequisites..."
 curl -s --max-time 3 http://localhost:8081/ > /dev/null \
     || { echo "ERROR: OneOfUs Firebase emulator not responding on port 8081."; exit 1; }
 curl -s --max-time 3 http://localhost:5002/ > /dev/null \
     || { echo "ERROR: OneOfUs Functions emulator not responding on port 5002."; exit 1; }
+curl -s --max-time 3 http://localhost:8083/ > /dev/null \
+    || { echo "ERROR: Karennet Firebase emulator not responding on port 8083 (bin/start_karennet_emulator.sh)."; exit 1; }
+curl -s --max-time 3 http://localhost:5004/ > /dev/null \
+    || { echo "ERROR: Karennet Functions emulator not responding on port 5004 (bin/start_karennet_emulator.sh)."; exit 1; }
 echo "Prerequisites OK."
 echo ""
 
