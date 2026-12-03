@@ -17,20 +17,21 @@ start: have it read this file and `flutter_dev_setup.md` first, then paste
 
 ## 1. Toolchain parity — do this first
 
-The Android release you validated was built on **Flutter 3.44.6 / Dart 3.12.2**.
-Build the iOS store binary on the **same** Flutter version so you ship what you
-tested.
+The Linux box is on **Flutter 3.50.1 / Dart 3.14.0** (since 2026-12-03; the last
+Android release validated on 3.44.6 was 2.0.49+431, see `RELEASES.md`).
+Build the iOS store binary on the **same** Flutter version as the Android
+release so you ship what you tested.
 
-- **Update Flutter on the Mac to 3.44.6.** macOS has a real `curl`, so the
+- **Update Flutter on the Mac to 3.50.1.** macOS has a real `curl`, so the
   snap-curl problem from the Linux box does NOT apply here — it's a normal
-  `flutter upgrade` (or `git checkout 3.44.6` for a git install).
+  `flutter upgrade` (or `git checkout 3.50.1` for a git install).
   - This is required, not just advisable — and nothing to edit. `pubspec.yaml`
     is one shared file (same for iOS/Android/web); it already declares
     `sdk: ^3.8.1`, and the committed `pubspec.lock` was resolved under Dart
-    3.12.2. That constraint is what *forces* the Flutter update: an older Mac
+    3.14.0. That constraint is what *forces* the Flutter update: an older Mac
     Flutter (Dart < 3.8.1) will fail `flutter pub get` or silently re-resolve
     and drift. The fix is entirely on the Mac's Flutter, not the file.
-- **Check Xcode** via `flutter doctor` — Flutter 3.44 (mid-2026) wants a recent
+- **Check Xcode** via `flutter doctor` — Flutter 3.50 (late 2026) wants a recent
   Xcode. If it's been a while, an outdated Xcode is the *most likely* blocker,
   more than Flutter itself. Update it before building.
 - After updating: `flutter pub get`, then `cd ios && pod install` (add

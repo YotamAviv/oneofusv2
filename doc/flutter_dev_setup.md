@@ -20,13 +20,16 @@ and pins to any commit. Verify the right one is active:
 which flutter    # -> /home/aviv/bin/flutter/bin/flutter  (NOT /snap/bin)
 ```
 
-Current version as of 2026-07-12: **Flutter 3.44.6 / Dart 3.12.2**
-(upgraded from 3.41.4 / 3.11.1).
+Current version as of 2026-12-03: **Flutter 3.50.1 / Dart 3.14.0**
+(upgraded from 3.44.6 / 3.12.2).
 
 ## Gotcha: the snap `curl` cannot download the Dart SDK into `~/bin`
 
-`curl` on this machine is a **third-party snap** (`/snap/bin/curl`, AppArmor
-profile `snap.curl.curl`; there is no `/usr/bin/curl`). Its confinement **denies
+**Fixed 2026-12-03** by `sudo apt install curl` (`/usr/bin/curl` now shadows the
+snap). Kept for if the apt curl goes away.
+
+`curl` on this machine was a **third-party snap** (`/snap/bin/curl`, AppArmor
+profile `snap.curl.curl`; there was no `/usr/bin/curl`). Its confinement **denies
 file creation under `~/bin`**:
 
 ```
@@ -140,3 +143,16 @@ The first Android build on 3.44 auto-appends these to `android/gradle.properties
 android.builtInKotlin=false
 android.newDsl=false
 ```
+
+## Android toolchain for 3.50
+
+Flutter 3.50 fails the build below Gradle 9.3.1 / AGP 9.1.1 / Kotlin 2.4.10
+(warns below 9.5.0 / 9.3.1 / 2.4.20). oneofus and nerdster are on Gradle 9.5.0,
+AGP 9.3.1, Kotlin 2.4.20. Kotlin 2.2+ makes `android { kotlinOptions {} }` an
+error; `jvmTarget` lives in a top-level `kotlin { compilerOptions {} }` instead.
+
+The build warns that applying the Kotlin Gradle Plugin will fail in a future
+Flutter ("migrate to Built-in Kotlin"). Several of our plugins apply it
+themselves (cloud_functions, device_info_plus, firebase_remote_config,
+mobile_scanner, package_info_plus, share_plus), so migrating the app alone
+doesn't clear it; it waits on plugin upgrades.
