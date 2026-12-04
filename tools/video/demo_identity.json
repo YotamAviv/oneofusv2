@@ -15,6 +15,8 @@
   ],
   "demoTokens": {
     "demo-phone": "98598cb57f341b9e9b457bc5d15bba569db36902",
-    "demo-phone-emulator-retired": "7ab860faedbcf8c88fbed056830ebbe34bf73820"
+    "demo-phone-emulator-retired": "7ab860faedbcf8c88fbed056830ebbe34bf73820",
+    "bo": "9f010b859fd94a8065df8ab3d4c7f59a40025038",
+    "luke": "834fd860667b1f50ed6ceb72f8dca74fec9b4902"
   }
 }
