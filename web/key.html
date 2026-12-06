@@ -88,6 +88,18 @@
         font-size: 16px;
       }
 
+      .app h3 a {
+        color: inherit;
+      }
+
+      .app-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+
       .app p {
         margin: 0 0 10px;
         color: #555;
@@ -188,7 +200,16 @@
         <h2>Apps that leverage this paradigm</h2>
 
         <div class="app">
-          <h3>ONE-OF-US.NET phone app</h3>
+          <h3>
+            <img class="app-icon" src="img/oneofus_favicon.png" alt="" />
+            <a
+              href="https://one-of-us.net"
+              target="_blank"
+              rel="noopener noreferrer"
+              >ONE-OF-US.NET</a
+            >
+            phone app
+          </h3>
           <p>
             Hold and use your identity key to build and maintain our
             decentralized identity network.
@@ -208,8 +229,20 @@
         </div>
 
         <div class="app">
-          <h3>nerdster.org</h3>
-          <p>Web links: like, comment, follow, ...</p>
+          <h3>
+            <img class="app-icon" src="img/nerdster_192.png" alt="" />
+            <a
+              href="https://nerdster.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              >nerdster.org</a
+            >
+          </h3>
+          <p>
+            Proof of concept / reference implementation / public as the moon.
+            <br />
+            Web links: like, comment, follow, ...
+          </p>
           <a
             class="btn"
             id="nerdster-link"
@@ -221,9 +254,19 @@
         </div>
 
         <div class="app">
-          <h3>hablotengo.com</h3>
+          <h3>
+            <img class="app-icon" src="img/hablotengo_192.png" alt="" />
+            <a
+              href="https://hablotengo.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              >hablotengo.com</a
+            >
+          </h3>
           <p>
-            Contact info securely shared through the network.
+            Proof of concept / reference implementation / private sharing.
+            <br />
+            Contact info, social accounts, ...
           </p>
           <a
             class="btn"
@@ -236,22 +279,22 @@
         </div>
 
         <details>
-        <summary>Details</summary>
-        <dl>
-          <dt>My federated public key</dt>
-          <dd><pre id="key-json"></pre></dd>
-          <dt>Token (fingerprint)</dt>
-          <dd id="token"></dd>
-          <dt>My published, signed identity statements</dt>
-          <dd>
-            <a
-              id="statements-link"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            ></a>
-          </dd>
-        </dl>
+          <summary>Details</summary>
+          <dl>
+            <dt>My federated public key</dt>
+            <dd><pre id="key-json"></pre></dd>
+            <dt>Token (fingerprint)</dt>
+            <dd id="token"></dd>
+            <dt>My published, signed identity statements</dt>
+            <dd>
+              <a
+                id="statements-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              ></a>
+            </dd>
+          </dl>
         </details>
       </div>
     </main>
