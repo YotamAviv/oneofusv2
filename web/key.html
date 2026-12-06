@@ -44,6 +44,16 @@
         margin: 32px 0 8px;
       }
 
+      details {
+        margin-top: 28px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #6b4f3b;
+      }
+
       p {
         margin: 0 0 12px;
       }
@@ -161,7 +171,7 @@
       </div>
 
       <div id="content">
-        <h1>My Identity</h1>
+        <h1>My Federated Identity</h1>
         <p class="lede">
           Not an account at a service &mdash; a cryptographic key that I
           possess.
@@ -169,10 +179,9 @@
 
         <p>
           People vouch for each other's keys to build Our Own Decentralized
-          Identity Network. The keys and the vouches together form a web of
-          trust that nobody owns: not a company, not a government, not the site
-          hosting this page. Anyone or any service can read the network, verify
-          it, and build on it. Read more at
+          Identity Network. The keys and the vouches form a web of trust that
+          nobody owns: not a company, not a government, not the site hosting
+          this page. Read more at
           <a href="https://one-of-us.net">ONE-OF-US.NET</a>.
         </p>
 
@@ -185,23 +194,22 @@
             decentralized identity network.
           </p>
           <p class="verb">
-            <a class="btn" id="vouch-link" href="#">Vouch for me</a> (Human, capable,
-            acting in good faith).
+            <a class="btn" id="vouch-link" href="#">Vouch:</a> Human, capable,
+            acting in good faith.
           </p>
           <p class="verb">
-            <a class="btn" id="block-link" href="#">Block me</a> (Bot, spammer,
-            bad actor, careless, confused...)
+            <a class="btn" id="block-link" href="#">Block:</a> Bot, spammer, bad
+            actor, careless, confused...
           </p>
           <p class="warning">
-            <strong>Before you vouch for me:</strong> if I'm not already in your
-            network, contact me first, ideally in person; otherwise, with
-            contact info you already have for me.
+            <strong>Before vouching:</strong> confirm the key's owner directly,
+            ideally in person; otherwise, through contact info you already have.
           </p>
         </div>
 
         <div class="app">
           <h3>nerdster.org</h3>
-          <p>Web content: like, comment, follow, ...</p>
+          <p>Web links: like, comment, follow, ...</p>
           <a
             class="btn"
             id="nerdster-link"
@@ -215,9 +223,7 @@
         <div class="app">
           <h3>hablotengo.com</h3>
           <p>
-            Contact info securely shared through the network. You'll see my
-            contact info only if you trust my key to represent a human and I
-            trust you enough to choose to share.
+            Contact info securely shared through the network.
           </p>
           <a
             class="btn"
@@ -229,9 +235,11 @@
           >
         </div>
 
-        <h2>My Federated Public Key</h2>
-        <pre id="key-json"></pre>
+        <details>
+        <summary>Details</summary>
         <dl>
+          <dt>My federated public key</dt>
+          <dd><pre id="key-json"></pre></dd>
           <dt>Token (fingerprint)</dt>
           <dd id="token"></dd>
           <dt>My published, signed identity statements</dt>
@@ -244,6 +252,7 @@
             ></a>
           </dd>
         </dl>
+        </details>
       </div>
     </main>
 
