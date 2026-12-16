@@ -93,6 +93,17 @@ paths:
           schema:
             type: boolean
 
+        - name: home
+          in: query
+          required: false
+          description: >
+            If `true`, include the key's home statement (type
+            `net.one-of-us.home`), which is always the first in its stream and
+            names the server that has the key's statements. Left out by
+            default, as older apps can't read it.
+          schema:
+            type: boolean
+
         - name: after
           in: query
           required: false
