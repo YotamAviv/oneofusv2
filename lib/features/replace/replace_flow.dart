@@ -49,6 +49,7 @@ class _ReplaceFlowState extends State<ReplaceFlow> {
 
   String? _oldIdentityToken;
   Json? _oldIdentityPubKeyJson;
+  Json _oldEndpoint = kNativeEndpoint;
 
   @override
   void initState() {
@@ -336,6 +337,7 @@ class _ReplaceFlowState extends State<ReplaceFlow> {
             setState(() {
               _oldIdentityToken = token;
               _oldIdentityPubKeyJson = fedKey.pubKeyJson;
+              _oldEndpoint = fedKey.endpoint;
             });
           } else {
             throw Exception('Could not find identity token in the scanned QR code.');
@@ -372,7 +374,7 @@ class _ReplaceFlowState extends State<ReplaceFlow> {
       // but that's an advanced case only a very sophisticated user would be able to
       // use, not worth implementing now.
       final channel = channelFactory.getChannel<TrustStatement>(
-        kNativeUrl,
+        _oldEndpoint['url'] as String,
         'statements',
         distinct: false,
       );
@@ -606,6 +608,7 @@ class _ReplaceFlowState extends State<ReplaceFlow> {
         oldPubKeyJson,
         TrustVerb.replace,
         revokeAt: kSinceAlways,
+        endpoint: _oldEndpoint,
         comment: widget.claimMode ? 'Identity claim.' : 'Identity recovery/rotation.',
       );
 

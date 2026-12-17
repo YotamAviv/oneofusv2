@@ -22,9 +22,10 @@ void main() {
     debugPrint("TEST: Defining Lisa's private key.");
     final lisaPrivateKey = {
       "crv": "Ed25519",
+      // Not hers, as private keys stay out of the repo. It doesn't matter: this test signs nothing.
       "d": "owetY9yLgh6M3TtFFOUoSGQCiKQN2MK0KyjdxOBE9Go",
       "kty": "OKP",
-      "x": "aYPcagxNBn2ajVo6BmcHBAkFQxCckYJgVlCt7vYfI_0"
+      "x": "M8SMP_rYJ7oigeaAjfRTqy9m4U08KTy_5JjZQOCYlLI"
     };
 
     // 2. Load Lisa's key BEFORE the app starts.
