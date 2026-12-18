@@ -26,6 +26,14 @@ else
 fi
 echo ""
 
+echo "=== Old and new phone apps ==="
+if bin/test_old_and_new_apps.sh; then
+    PASSED_TESTS+=("Old and new phone apps")
+else
+    FAILED_TESTS+=("Old and new phone apps")
+fi
+echo ""
+
 ANDROID_DEVICE=$(flutter devices 2>/dev/null | grep '(emulator)' | awk -F'•' '{print $2}' | tr -d ' ' | head -1)
 if [ -n "$ANDROID_DEVICE" ]; then
     echo "=== Running Integration Tests (Android emulator: $ANDROID_DEVICE) ==="
