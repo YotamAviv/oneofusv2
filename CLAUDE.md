@@ -5,6 +5,16 @@ Never commit without being explicitly asked.
 
 Shared packages in `packages/` are meant to be identical across all three repos (hablotengo, nerdster, oneofus). See `packages/README.md`.
 
+## Whose network it is
+
+In anything people read (web pages, app text, store listings), never present the
+identity network as belonging to the project, ONE-OF-US.NET, or its author.
+
+- "Our own network" is right when "our" means everyone's: people's.
+- "Support us", "our network" meaning the project's: wrong. Write "support this".
+- "We" and "our" are fine as long as it's understood they mean people, not this
+  domain or project.
+
 ## Answering
 
 Answer the question asked, and stop. A yes/no question gets yes or no first.
