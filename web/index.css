@@ -126,12 +126,7 @@ body {
 
 /* Make the hero/comic sections full-bleed (width of the page) */
 .hero {
-  width: 100vw;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
   box-sizing: border-box;
 }
 
