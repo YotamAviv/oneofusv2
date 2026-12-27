@@ -89,6 +89,12 @@ body {
   height: auto;
 }
 
+/* without this, .lead shrinks to its content when a .qa inside it is collapsed */
+.hero-inner > .lead {
+  flex: 1;
+  min-width: 0;
+}
+
 /* tighten the gap between the lead h3 and the paragraph that follows it */
 .lead h3 {
   margin-bottom: 0.15rem;
@@ -407,6 +413,28 @@ a.man-link:hover {
   font-family: "Courier Prime", monospace;
   font-weight: 700;
   color: #2196F3;
+}
+
+.qa summary {
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.qa summary h2,
+.qa summary h3 {
+  display: inline;
+}
+
+.qa summary + * {
+  margin-top: 0;
+}
+
+.video-links + .qa {
+  margin-top: 1rem;
+}
+
+.qa:last-of-type {
+  margin-bottom: 1rem;
 }
 
 .asterisk {
