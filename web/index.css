@@ -384,8 +384,11 @@ a.man-link:hover {
 /* Iframe styles for modal content */
 .modal-iframe {
   width: 100%;
-  height: 640px;
+  /* capped to fit inside .modal-inner, so that only the iframe scrolls */
+  height: min(640px, calc(100vh - 6.25rem));
+  height: min(640px, calc(100dvh - 6.25rem));
   border: 0;
+  display: block;
 }
 
 .modal-iframe-possibilities {
@@ -425,12 +428,17 @@ a.man-link:hover {
   display: inline;
 }
 
-.qa summary + * {
-  margin-top: 0;
-}
-
 .video-links + .qa {
   margin-top: 1rem;
+}
+
+.qa h4 {
+  margin: 0.75rem 0 0.15rem;
+}
+
+.qa h4 + *,
+.qa summary + * {
+  margin-top: 0;
 }
 
 .qa:last-of-type {
@@ -443,10 +451,11 @@ a.man-link:hover {
   padding: 0;
   margin: 0 0 0 1px;
   font-family: inherit;
-  font-size: 0.7em;
+  font-size: 1em;
+  font-weight: 700;
   line-height: 1;
-  vertical-align: super;
-  color: #6b4f3b;
+  vertical-align: 0.15em;
+  color: #1a66c2;
   cursor: pointer;
 }
 
@@ -454,10 +463,44 @@ a.man-link:hover {
   color: #2196f3;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
+.info {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1a66c2;
+  color: #fff;
+  font: italic 700 0.85rem/1.25rem Georgia, serif;
+  text-align: center;
+  vertical-align: super;
+  cursor: pointer;
+}
+
+/* a finger-sized tap area around the small circle */
+.info::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+
+.info:hover {
+  background: #0d4a94;
+}
+
 .asterisk-note {
   width: min(24rem, 88vw);
   box-sizing: border-box;
-  margin: auto;
+  /* absolute, so that it scrolls with the page */
+  position: absolute;
+  inset: auto;
+  margin: 0;
   padding: 0.625rem 0.875rem;
   background: #fffef9;
   border: 3px solid #6b4f3b;

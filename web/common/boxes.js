@@ -28,6 +28,7 @@
       modal.className = 'modal';
       modal.setAttribute('aria-hidden','true');
       modal.innerHTML = '<div class="modal-inner" role="dialog" aria-modal="true">'
+        + '<div id="modalTitle" class="modal-title"></div>'
         + '<button id="modalClose" class="modal-close" aria-label="Close">✕</button>'
         + '<div id="modalContent"></div>'
         + '</div>';
@@ -56,22 +57,37 @@
     _scrollY = 0;
   }
 
-  function openModal(html){
+  function _isOpen(){
+    return !!_elements && _elements.modal.getAttribute('aria-hidden') === 'false';
+  }
+
+  function openModal(html, title){
     if(window.parent && window.parent !== window && window.parent.boxes && window.parent.boxes.openModal){
-      window.parent.boxes.openModal(html);
+      window.parent.boxes.openModal(html, title);
       return;
     }
     if(!_elements) _elements = ensureModal();
     const { modal, modalContent, overlay } = _elements;
     if(!modal || !modalContent) return;
+    // Before _lockScroll, so that the page's entry keeps its scroll position.
+    if(!_isOpen()) history.pushState({boxModal: true}, '');
     _prevActive = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     modalContent.innerHTML = html;
+    d.getElementById('modalTitle').textContent = title || '';
     modal.setAttribute('aria-hidden','false');
     modal.hidden = false;
     if(overlay) { overlay.setAttribute('aria-hidden','false'); overlay.hidden = false; }
     _lockScroll();
+  modalContent.scrollTop = 0;
   modalContent.focus({preventScroll:true});
   setTimeout(()=>{ const c = d.getElementById('modalClose'); if(c) c.focus(); }, 30);
+  }
+
+  // ✕, Esc, and tapping outside also drop the history entry that openModal added.
+  function dismiss(){
+    if(!_isOpen()) return;
+    closeModal();
+    if(history.state && history.state.boxModal) history.back();
   }
 
   function closeModal(){
@@ -102,10 +118,11 @@
   function _wireOverlayAndEsc(){
     if(!_elements) _elements = ensureModal();
     const { overlay, modalClose, modal } = _elements;
-    if(overlay) overlay.addEventListener('click', closeModal);
-    if(modalClose) modalClose.addEventListener('click', closeModal);
-    if(modal) modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
-    d.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+    if(overlay) overlay.addEventListener('click', dismiss);
+    if(modalClose) modalClose.addEventListener('click', dismiss);
+    if(modal) modal.addEventListener('click', e => { if(e.target === modal) dismiss(); });
+    d.addEventListener('keydown', e => { if(e.key === 'Escape') dismiss(); });
+    window.addEventListener('popstate', () => { if(_isOpen()) closeModal(); });
   }
 
   function init(){
@@ -123,7 +140,7 @@
     if(!content) return;
     d.querySelectorAll('.box.selected').forEach(b=>b.classList.remove('selected'));
     box.classList.add('selected');
-        openModal(content);
+        openModal(content, box.querySelector('h3').textContent.trim());
       };
       box.addEventListener('click', onClick);
       box.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); onClick(e); } });
@@ -132,7 +149,7 @@
     _inited = true;
   }
 
-  window.boxes = { init, openModal, closeModal };
+  window.boxes = { init, openModal, closeModal: dismiss };
 
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 })();

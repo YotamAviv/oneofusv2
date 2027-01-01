@@ -38,19 +38,53 @@
   background: #FBF5EE;
   color: #111;
   border-radius: 0.625rem;
-  padding: 1.125rem;
+  padding: 0 0 0.75rem;
   max-width: 61.25rem;
   width: 92%;
+  box-sizing: border-box;
+  /* vh first for browsers without dvh, which excludes the phone's address bar */
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 14px 40px rgba(2,6,23,0.12);
   position: relative;
   z-index: 1101; /* ensure it paints above overlay */
 }
 
+.modal-title {
+  flex: none;
+  box-sizing: border-box;
+  height: 3.25rem;
+  line-height: 3.25rem;
+  padding: 0 3.5rem 0 1.125rem;
+  background: #efe9f5;
+  border-bottom: 1px solid rgba(107,79,59,0.2);
+  border-radius: 0.625rem 0.625rem 0 0;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The content scrolls, not the modal, so that the close button stays in reach. */
+#modalContent {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1.125rem;
+  outline: none;
+}
+
+/* Phones hide scroll bars until you scroll; styling them keeps them visible
+   (not on iOS). */
+#modalContent::-webkit-scrollbar { width: 0.5rem; }
+#modalContent::-webkit-scrollbar-thumb { background: rgba(107,79,59,0.5); border-radius: 999px; }
+
 /* Make the close control highly visible across themes and ensure it's clickable */
 .modal-close {
   position: absolute;
   right: 0.75rem;
-  top: 0.75rem;
+  top: 0.5625rem;
   border: 0;
   background: rgba(0,0,0,0.6);
   color: #fff;
